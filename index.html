@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Composición Corporal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            padding: 50px;
+            color: #333;
+            margin: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header {
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        input, button {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input {
+            width: 150px;
+            border: 2px solid #bdc3c7;
+            background: #fff;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        button {
+            background: #27ae60;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        button:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        #resultado {
+            margin-top: 30px;
+        }
+        
+        .imagen-giratoria {
+            width: 180px;
+            height: 180px;
+            animation: girar 3s linear infinite;
+            border-radius: 50%;
+            border: 4px solid #e74c3c;
+            box-shadow: 0 0 20px rgba(231, 76, 60, 0.3);
+        }
+        
+        @keyframes girar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .mensaje-salud {
+            font-size: 16px;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        
+        .mensaje-bajo-peso {
+            background: #d5f4e6;
+            border-left: 4px solid #27ae60;
+            color: #27ae60;
+        }
+        
+        .mensaje-alto-peso {
+            background: #ffeaa7;
+            border-left: 4px solid #e74c3c;
+            color: #d63031;
+            font-weight: 500;
+        }
+        
+        .recomendacion {
+            font-size: 13px;
+            margin-top: 15px;
+            padding: 12px;
+            background: #dfe6e9;
+            border-radius: 6px;
+            color: #636e72;
+            border-left: 3px solid #3498db;
+        }
+        
+        .peso-display {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .frase-destacada {
+            font-size: 17px;
+            font-weight: 500;
+            margin: 15px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 EVALUACIÓN DE COMPOSICIÓN CORPORAL</h1>
+            <p>Análisis profesional de índice de masa corporal y metabolismo basal</p>
+        </div>
+        
+        <input type="number" id="pesoInput" placeholder="Peso en kg" min="1" max="300">
+        <button onclick="calcularSalud()">Calcular IMC</button>
+        
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        let audioActual = null;
+        
+        function calcularSalud() {
+            const peso = document.getElementById('pesoInput').value;
+            const resultadoDiv = document.getElementById('resultado');
+            
+            // Detener audio anterior si existe
+            if (audioActual) {
+                audioActual.pause();
+                audioActual.currentTime = 0;
+            }
+            
+            if (!peso || peso <= 0) {
+                resultadoDiv.innerHTML = `
+                    <div class="mensaje-salud" style="background:#ffebee; border-left-color:#e74c3c; color:#c0392b;">
+                        ⚠️ Por favor, ingrese un peso válido para el análisis
+                    </div>
+                `;
+                return;
+            }
+            
+            // Limpiar resultado anterior
+            resultadoDiv.innerHTML = '';
+            
+            if (peso <= 50) {
+                // Mensaje para pesos bajos
+                resultadoDiv.innerHTML = `
+                    <div class="mensaje-salud mensaje-bajo-peso">
+                        <div class="peso-display">📊 Peso registrado: ${peso} kg</div>
+                        <p>✅ Composición corporal dentro de parámetros óptimos</p>
+                        <p>Su metabolismo basal muestra excelentes indicadores de salud</p>
+                    </div>
+                    <div class="recomendacion">
+                        💡 Recomendación: Mantener hábitos alimenticios balanceados y actividad física regular
+                    </div>
+                `;
+            } else {
+                // Efecto especial para pesos altos
+                const frases = [
+                    "¿Hace cuántos kilos no te veo? Parece que te llevaste algunos de recuerdo",
+                    "¡Pinche rasputia! Hasta la báscula pidió refuerzos estructurales",
+                    "Los tinacos van en el techo, pinche rotoplas... y tú en la mente de todos",
+                    "¿Trajiste refacciones para el elevador o vamos a necesitar grúa?",
+                    "¡Alerta geológica! Se detectaron movimientos telúricos con cada paso",
+                    "Confirmado: eres la razón principal del calentamiento global",
+                    "¿Usas GPS para encontrar tu cintura o ya te rendiste?",
+                    "Tu peso tiene más cifras que mi estado de cuenta bancario",
+                    "Cuando te subes a la báscula, muestra 'ERROR' por exceso de capacidad",
+                    "Eres la prueba viviente de que la gravedad sí atrae más de lo normal",
+                    "Tu sombra tiene sobrepeso, hermano",
+                    "¿Eres un planeta o por qué tienes tu propia fuerza gravitacional?",
+                    "Hasta el GPS te pide que te muevas para poder localizarte mejor",
+                    "Cuando nadas en la alberca, el nivel del agua sube como marea alta",
+                    "Tu dieta debe incluir: aire, agua y esperanza",
+                    "Los fantasmas te tienen miedo porque ocupas todo el pasillo",
+                    "Si la belleza fuera peso, tú serías un agujero negro",
+                    "Hasta tu reflejo en el espejo pide dieta",
+                    "Cuando te sientas, el mundo gira al revés",
+                    "Tu peso es como tu popularidad: todos lo saben pero nadie lo menciona",
+                    "Los aviones cambian de ruta cuando estás en la azotea",
+                    "Tu tarjeta de presentación dice: 'Especialista en gravedad aumentada'",
+                    "Cuando entras al elevador, automáticamente se activa el modo carga",
+                    "Los sismos locales coinciden con tus horas de comida",
+                    "Tu peso es clasificado como 'información clasificada' por la NASA",
+                    "Las básculas huyen cuando te ven acercarte",
+                    "Tu sombra necesita su propia dieta",
+                    "Cuando saltas, los geólogos lo registran como actividad sísmica",
+                    "Tu peso tiene más historial que mi abuelo",
+                    "Los gimnasios te ofrecen membresía vitalicia... para que no vayas"
+                ];
+                
+                const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+                
+                // Crear y reproducir nuevo audio
+                audioActual = new Audio();
+                audioActual.src = "OYE GELDA ESCUCHATE ESTO EPICENTER BASS.mp3";
+                audioActual.play().catch(e => console.log("Audio no disponible"));
+                
+                // Mostrar imagen giratoria
+                resultadoDiv.innerHTML = `
+                    <div>
+                        <img src="No_Gordas.png" alt="Análisis corporal" class="imagen-giratoria">
+                    </div>
+                    <div class="mensaje-salud mensaje-alto-peso">
+                        <div class="peso-display">📊 Peso analizado: ${peso} kg</div>
+                        <div class="frase-destacada">"${fraseAleatoria}"</div>
+                        <p>Pues no comas tiroides</p>
+                    </div>
+                    <div class="recomendacion">
+                        💡 Recomendación profesional: Pesas más que el auto de Keiko
+                    </div>
+                `;
+            }
+        }
+        
+        // Activar con Enter
+        document.getElementById('pesoInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calcularSalud();
+            }
+        });
+    </script>
+</body>
+</html>
